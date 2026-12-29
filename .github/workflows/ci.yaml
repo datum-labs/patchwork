@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
+  # Datum's shared check. It finds package.json and runs `npm ci`, then the `lint` and `build` scripts:
+  # the house rules for tech-bites/ and recipes/, and the Labs feed build.
   ci:
     uses: datum-cloud/actions/.github/workflows/ci-basic.yaml@v1.35.0
-    with:
-      run: echo "No project files found; ci-basic adds its language checks once there are some."

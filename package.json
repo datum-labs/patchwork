@@ -1,0 +1,15 @@
+{
+  "name": "patchwork",
+  "private": true,
+  "type": "module",
+  "description": "Datum Labs content factory: shapes drafts into shorts and recipes, and builds one feed for the Labs page",
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "build": "node scripts/build-feed.mjs",
+    "check": "node scripts/lint.mjs && node scripts/build-feed.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  },
+  "engines": { "node": ">=20" }
+}

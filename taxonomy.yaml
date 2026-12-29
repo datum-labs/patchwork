@@ -1,0 +1,25 @@
+# Filter vocabulary for the Labs page sidebar. Lint rejects values not listed here.
+
+# "Datum products". Closed list: matches the design's sidebar. `product` (singular) on an entry is the
+# category label on its card and the breadcrumb on its page.
+products:
+  compute: Compute
+  alb: ALB
+  nlb: NLB
+  galactic-vpc: Galactic VPC
+  connectors-tunnels: Connectors & Tunnels
+  edge: Edge
+  datumctl: datumctl
+  dns: DNS            # not in the design's sidebar yet; the Beckham short needs it
+
+# "Ecosystem": third-party tools a post works with. Open list: add one when a post needs it.
+ecosystem:
+  istio: Istio
+  kubernetes: Kubernetes
+  gke: GKE
+  k3s: K3s
+  envoy: Envoy
+  docker: Docker
+  podman: Podman
+  moq: MoQ
+  norsk: Norsk

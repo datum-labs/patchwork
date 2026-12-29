@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/datum-labs/patchwork/schema/labs-feed.schema.json",
+  "title": "Datum Labs feed (dist/labs.json)",
+  "type": "object",
+  "required": [
+    "version",
+    "generated",
+    "count",
+    "assistant",
+    "facets",
+    "items"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "generated": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "count": {
+      "type": "integer"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "kind",
+          "status",
+          "featured",
+          "title",
+          "summary",
+          "eyebrow",
+          "category",
+          "products",
+          "ecosystem",
+          "tags",
+          "byline",
+          "thumbnail",
+          "toc",
+          "url",
+          "markdownUrl",
+          "editUrl",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "<source>/<slug>"
+          },
+          "slug": {
+            "type": "string",
+            "description": "Unique across sources. Page at /labs/<slug>."
+          },
+          "kind": {
+            "enum": [
+              "short",
+              "recipe"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "published"
+            ]
+          },
+          "featured": {
+            "type": "boolean",
+            "description": "FEATURED badge on the card thumbnail; featured items sort first."
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Card subtitle and the TL;DR in the post rail."
+          },
+          "eyebrow": {
+            "type": "string",
+            "description": "Small line above the post title, e.g. 'Datum Compute \u00b7 Istio 1.31.3 \u00b7 captured 9\u201310 Nov 2026'. Uppercase it in CSS."
+          },
+          "category": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "slug",
+              "label"
+            ],
+            "properties": {
+              "slug": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "description": "Card category label and post breadcrumb. {slug:'recipe',label:'Recipe'} for recipes without a product."
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "slug",
+                "label"
+              ],
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "'Datum products' filter."
+          },
+          "ecosystem": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "slug",
+                "label"
+              ],
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "'Ecosystem' filter."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Chips on the card."
+          },
+          "byline": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "github": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "avatar": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "assistedBy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "text": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "'Daniel Lotterman, assisted by Patch'"
+              }
+            }
+          },
+          "date": {
+            "type": "string"
+          },
+          "sortDate": {
+            "type": "string",
+            "description": "YYYY-MM or YYYY-MM-DD."
+          },
+          "readingMinutes": {
+            "type": "integer"
+          },
+          "thumbnail": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "src": {
+                "type": "string",
+                "format": "uri"
+              },
+              "alt": {
+                "type": "string"
+              }
+            },
+            "description": "Card image: first raster figure (a diagram), not the logo-style hero."
+          },
+          "hero": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "src": {
+                "type": "string",
+                "format": "uri"
+              },
+              "alt": {
+                "type": "string"
+              }
+            },
+            "description": "First image in the post."
+          },
+          "toc": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "anchor": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "'On this page'."
+          },
+          "relatedDocs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            },
+            "description": "'Related docs': datum.net/docs pages the post and its reference link to, most-linked first, max 5."
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "'Related shorts': up to 3 slugs."
+          },
+          "url": {
+            "type": "string"
+          },
+          "markdownUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Raw markdown: renders the page, and 'Read as Markdown'."
+          },
+          "referenceMarkdownUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "'Hand your agent this': the reference is what an agent needs."
+          },
+          "assetBase": {
+            "type": "string",
+            "format": "uri",
+            "description": "Prefix for relative image paths in the markdown."
+          },
+          "editUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "'Edit on GitHub'."
+          },
+          "referenceUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assistant": {
+      "type": "string",
+      "description": "Name used in 'assisted by' bylines (Patch)."
+    },
+    "facets": {
+      "type": "object",
+      "description": "Sidebar filters. products: every Datum product in taxonomy.yaml, with counts. ecosystem: only entries with posts.",
+      "properties": {
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "ecosystem": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
