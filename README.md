@@ -50,15 +50,15 @@ Example: [inbox/route-it-like-beckham](inbox/route-it-like-beckham/source.md) (t
 
 `tech-bites/<slug>/` has exactly the layout of [datum-labs/shorts/shorts/<slug>/](https://github.com/datum-labs/shorts/tree/main/shorts):
 `short-<slug>.md`, `short-<slug>-reference.md` and `assets/`, so one Astro content loader can read both folders. Read the
-`status` front matter field and render only `ready` and `published`; shapes still being worked on sit on `main` with
-`status: evidence-needed`. Working files (`gaps.md`, the raw draft) stay in `inbox/`, which the renderer should not read.
+`status` front matter field. `ready` and `published` are cleared to show. `evidence-needed` entries have open items: they are
+shown only while the site is a gated preview, and `labs.json` includes them until `publish` in `labs.config.yaml` drops them. Working files (`gaps.md`, the raw draft) stay in `inbox/`, which the renderer should not read.
 
 ## Commands
 
 ```bash
 npm run lint                         # house rules for tech-bites/ and recipes/
 npm run lint -- tech-bites/<slug>       # one entry
-npm run build                        # dist/labs.json, published items only
+npm run build                        # dist/labs.json, the statuses listed in labs.config.yaml
 npm run build -- --all               # include drafts, for previewing
 SHORTS_DIR=../shorts npm run build   # use a local shorts checkout instead of cloning
 ```

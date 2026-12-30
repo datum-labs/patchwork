@@ -64,6 +64,7 @@
           },
           "status": {
             "enum": [
+              "evidence-needed",
               "ready",
               "published"
             ]
