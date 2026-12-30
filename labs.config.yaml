@@ -2,7 +2,8 @@
 # `npm run build` reads every source below and writes dist/labs.json.
 # Only items whose status is listed in `publish` reach the feed.
 
-publish: [ready, published]
+# evidence-needed is in while the site that reads this feed is a gated preview. Take it out before the Labs page is public.
+publish: [evidence-needed, ready, published]
 
 # Base URLs the feed uses to turn repo-relative paths into links and image URLs.
 site:

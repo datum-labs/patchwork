@@ -33,7 +33,7 @@ labs.config.yaml              feed sources, which of Dan's shorts are included, 
 | status | Meaning | On the Labs page |
 |---|---|---|
 | `draft` | Being shaped | No |
-| `evidence-needed` | Reads well, but `inbox/<slug>/gaps.md` has open items | No |
+| `evidence-needed` | Reads well, but `inbox/<slug>/gaps.md` has open items | Yes, while the site is a gated preview |
 | `ready` | Gaps closed, reviewed by a code owner | Yes |
 | `published` | Live | Yes |
 
