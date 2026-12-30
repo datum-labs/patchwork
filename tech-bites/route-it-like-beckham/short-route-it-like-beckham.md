@@ -16,8 +16,6 @@ source: inbox/route-it-like-beckham/
 
 ![A viewer's browser opens three WebTransport handshakes at once, to relays in us-east-1, us-central-1 and us-west-1. The us-east-1 handshake finishes first and playback starts there; the other two sessions are closed](assets/01-handshake-race.png)
 
-<!-- GAP F1: this figure and figure 2 label relays by city. Redraw with regions before ready. -->
-
 A live stream that aims for one to two seconds glass to glass needs every viewer on the relay that is closest to them on the
 network, not on the map. This player finds it by racing a handshake to each of three MoQ relays on Datum Compute and keeping
 the one that answers first.
@@ -60,7 +58,9 @@ race is the failover. [Failover](short-route-it-like-beckham-reference.md#3-how-
 
 ## Who doesn't race
 
-Networks that block UDP never finish a handshake, so the race fails and the player falls back to a WebSocket over TCP. Safari
+Networks that block UDP never finish a handshake, so the race fails and the player falls back to a WebSocket over TCP. NLB
+addresses are IPv6, with [IPv4 on request](short-route-it-like-beckham-reference.md#7-what-the-nlb-gives-the-race), so an
+IPv4-only network cannot reach a relay that has no IPv4 address. Safari
 and iPhone browsers support WebTransport, but their sessions hang against these relays, so the player sends them straight to
 the fallback. The fallback goes through Datum's Envoy-based Application Load Balancer, which ends TLS and forwards to the
 `us-central-1` hub. Same stream, slightly larger buffer.

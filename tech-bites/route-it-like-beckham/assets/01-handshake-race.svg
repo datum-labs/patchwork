@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 362" width="824" height="362" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b4b1a8"/></marker><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f7dd1"/></marker></defs>
+<rect width="824" height="362" fill="#ffffff"/>
+<text x="24" y="34" font-size="19" fill="#1f1f1f" text-anchor="start" font-weight="bold">The fastest handshake picks the relay</text>
+<text x="24" y="58" font-size="13" fill="#5f5f5f" text-anchor="start">A fan opens the page: the player starts three WebTransport (QUIC) handshakes at once</text>
+<rect x="24" y="158" width="200" height="72" rx="8" fill="#ffffff" stroke="#c9c6bd" stroke-width="1.2"/>
+<text x="124" y="199" font-size="14" fill="#1f1f1f" text-anchor="middle" font-weight="bold">Fan&#x27;s browser</text>
+<path d="M224 194H300M300 114V274" fill="none" stroke="#c9c6bd" stroke-width="1.5"/>
+<path d="M300 114H548" fill="none" stroke="#2f7dd1" stroke-width="2.2" marker-end="url(#blue)"/>
+<text x="424" y="105" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="bold">handshake done first</text>
+<rect x="550" y="84" width="250" height="60" rx="8" fill="#e6eff9" stroke="#2f7dd1" stroke-width="2"/><text x="675.0" y="110.0" font-size="14" fill="#1f1f1f" text-anchor="middle" font-weight="bold">us-east-1 relay</text><text x="675.0" y="130.0" font-size="12" fill="#5f5f5f" text-anchor="middle">Wins: playback starts here</text>
+<path d="M300 194H548" fill="none" stroke="#c9c6bd" stroke-width="1.5" marker-end="url(#grey)"/>
+<text x="424" y="186" font-size="13" fill="#5f5f5f" text-anchor="middle">slower</text>
+<rect x="550" y="164" width="250" height="60" rx="8" fill="#ffffff" stroke="#c9c6bd" stroke-width="1.2"/><text x="675.0" y="190.0" font-size="14" fill="#1f1f1f" text-anchor="middle" font-weight="bold">us-central-1 relay</text><text x="675.0" y="210.0" font-size="12" fill="#5f5f5f" text-anchor="middle">Session closed</text>
+<path d="M300 274H548" fill="none" stroke="#c9c6bd" stroke-width="1.5" marker-end="url(#grey)"/>
+<text x="424" y="266" font-size="13" fill="#5f5f5f" text-anchor="middle">slower</text>
+<rect x="550" y="244" width="250" height="60" rx="8" fill="#ffffff" stroke="#c9c6bd" stroke-width="1.2"/><text x="675.0" y="270.0" font-size="14" fill="#1f1f1f" text-anchor="middle" font-weight="bold">us-west-1 relay</text><text x="675.0" y="290.0" font-size="12" fill="#5f5f5f" text-anchor="middle">Session closed</text>
+<text x="24" y="340" font-size="13" fill="#5f5f5f" text-anchor="start">No answer in 4 s: out of the race. Stream down for 20 s: the player races again.</text>
+</svg>

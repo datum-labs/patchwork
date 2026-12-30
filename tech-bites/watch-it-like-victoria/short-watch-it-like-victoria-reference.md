@@ -93,7 +93,7 @@ The public viewer has a smaller readout: `?debug=1` shows the audio state on the
 
 ## 4. At the servers
 
-**Docs:** [Compute overview](https://www.datum.net/docs/compute/overview)
+**Docs:** [Compute overview](https://www.datum.net/docs/compute/overview), [Monitor Compute workloads](https://www.datum.net/docs/compute/observability), [View Compute logs](https://www.datum.net/docs/datumctl/compute/viewing-logs)
 
 | Source | What | How often |
 |---|---|---|
@@ -102,7 +102,9 @@ The public viewer has a smaller readout: `?debug=1` shows the audio state on the
 | Norsk | Encoder input and output counters | Every 15 s [N] |
 | Match dashboard | All of the above on one screen | [?] Figure 2 only |
 
-Open: where logs are shipped and kept, how long, and whether the monitor runs in one region or all three.
+Instance output can be read in the Cloud Portal or with `datumctl compute logs` ([Logs](https://www.datum.net/docs/compute/observability#logs)) [D].
+Open: whether the relay logs were read that way or shipped elsewhere, how long they are kept, and whether the monitor runs
+in one region or all three.
 
 ## 5. Matching the two views
 
@@ -139,7 +141,11 @@ the phone and relay clocks can be before matches go wrong.
 - Relay log: on each tap, the phone asked for audio and the relay sent it [N].
 - Conclusion: the problem is on the phone. iOS never started the player's audio engine [N].
 - Change: resume audio on the tap events iOS accepts, play even in silent mode, and show a "Tap for sound" hint [N].
-- Open: which events, and which iOS versions. Check against WebKit's documented autoplay and audio rules before stating them.
+- Published rules: WebKit lists `keydown`, `mousedown`, `pointerdown` (mouse), `pointerup` (not mouse) and `touchend` as
+  events that count as a user action. `touchstart` is not on the list ([User Activation API](https://webkit.org/blog/13862/the-user-activation-api/)) [S].
+- The [Audio Session draft](https://www.w3.org/TR/audio-session/) gives Web Audio the default type `ambient` and media elements
+  `playback` [S]. It does not say what either does with the silent switch.
+- Open: which events the fix uses, how it plays in silent mode, and which iOS versions were tested.
 
 ## 7. The flight sample
 
@@ -180,6 +186,8 @@ Open [?]:
 ## 10. Sources
 
 - The draft: `inbox/watch-it-like-victoria/source.md`.
+- WebKit, [User Activation API](https://webkit.org/blog/13862/the-user-activation-api/), Feb 2023, and W3C
+  [Audio Session](https://www.w3.org/TR/audio-session/) working draft. Support §6.3.
 - [Beckham entry reference](../route-it-like-beckham/short-route-it-like-beckham-reference.md): race design, 4 s cutoff, Apple
   fallback.
 - [Compute overview](https://www.datum.net/docs/compute/overview), linked from the shorts references.
