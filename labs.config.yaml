@@ -1,0 +1,55 @@
+# Where the Labs page gets its content.
+# `npm run build` reads every source below and writes dist/labs.json.
+# Only items whose status is listed in `publish` reach the feed.
+
+publish: [ready, published]
+
+# Base URLs the feed uses to turn repo-relative paths into links and image URLs.
+site:
+  labsPath: /labs
+  # Bylines read "<author>, assisted by <assistantName>" when an entry has `assisted: true`.
+  assistantName: Patch
+
+sources:
+  # Dan's shorts. Read-only: we never edit this repo from here.
+  # The adapter reads his front matter as-is, so his workflow does not change.
+  - name: shorts
+    adapter: shorts
+    repo: https://github.com/datum-labs/shorts
+    ref: main
+    path: shorts
+    blobBase: https://github.com/datum-labs/shorts/blob/main/shorts
+    rawBase: https://raw.githubusercontent.com/datum-labs/shorts/main/shorts
+    # Shorts are opt-in, so a draft in Dan's repo never lands on the site by accident.
+    # A folder listed here gets status `published`; anything else is skipped.
+    include:
+      - istio
+      - datumctl-podman-docker
+    # Labs-only metadata for shorts, kept here instead of asking Dan to add fields.
+    overrides:
+      istio:
+        product: compute
+        products: [compute, alb, nlb, galactic-vpc]
+        ecosystem: [istio, kubernetes, gke, envoy]
+        tags: [IPv6, mTLS, Service mesh]
+        featured: true
+      datumctl-podman-docker:
+        summary: The docker and podman commands you know, mapped to datumctl compute.
+        product: datumctl
+        products: [datumctl, compute, galactic-vpc]
+        ecosystem: [docker, podman]
+        tags: [CLI, Containers]
+
+  # Tech Bites shaped in this repo (by the shorts-shape skill). Same layout as datum-labs/shorts/shorts.
+  - name: tech-bites
+    adapter: local
+    path: tech-bites
+    blobBase: https://github.com/datum-labs/patchwork/blob/main/tech-bites
+    rawBase: https://raw.githubusercontent.com/datum-labs/patchwork/main/tech-bites
+
+  # AI recipes: repeatable prompts, skills and workflows.
+  - name: recipes
+    adapter: local
+    path: recipes
+    blobBase: https://github.com/datum-labs/patchwork/blob/main/recipes
+    rawBase: https://raw.githubusercontent.com/datum-labs/patchwork/main/recipes

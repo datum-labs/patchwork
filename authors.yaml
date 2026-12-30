@@ -1,0 +1,9 @@
+# Byline data. The key is the `author` value in front matter (or in Dan's front matter, as written).
+# avatar defaults to https://github.com/<github>.png when omitted.
+Daniel Lotterman:
+  github: dlotterman
+Felix Widjaja:
+  github: felixwidjaja
+brett:
+  name: Brett              # TODO: full name and GitHub handle
+  github: null
