@@ -23,9 +23,8 @@ sources:
     rawBase: https://raw.githubusercontent.com/datum-labs/shorts/main/shorts
     # Shorts are opt-in, so a draft in Dan's repo never lands on the site by accident.
     # A folder listed here gets status `published`; anything else is skipped.
-    include:
-      - istio
-      - datumctl-podman-docker
+    # Empty for now: the Labs page shows only Tech Bites. Add a folder name to bring a short in.
+    include: []
     # Labs-only metadata for shorts, kept here instead of asking Dan to add fields.
     overrides:
       istio:

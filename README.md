@@ -25,7 +25,8 @@ datum-labs/shorts/shorts/ (listed in labs.config.yaml) ────────�
 3. Ask for changes with an `@claude` comment on the PR (the [Claude workflow](.github/workflows/claude.yaml)), for example
    `@claude apply labs-review to tech-bites/my-slug`. Or edit the files yourself.
 4. CI checks the house rules. Merge with `status: evidence-needed`; set `status: ready` once `inbox/<slug>/gaps.md` is closed and a
-   code owner agrees. Only `ready` and `published` reach the Labs page.
+   code owner agrees. `ready` and `published` reach the Labs page, and so does
+   `evidence-needed` while the site is a gated preview.
 
 ## Work locally
 
@@ -92,7 +93,7 @@ How the design maps to the feed:
 
 Drafts never reach the feed. A Short from datum-labs/shorts appears only when its folder is listed under `include` in
 [labs.config.yaml](labs.config.yaml), with its Labs fields (product, ecosystem, tags, featured) under `overrides`. Tech Bites
-and recipes appear at `status: ready` or `published`.
+and recipes appear at the statuses listed under `publish` there.
 
 ## Rules
 
