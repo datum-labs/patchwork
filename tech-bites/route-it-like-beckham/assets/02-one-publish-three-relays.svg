@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 440" width="824" height="440" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b4b1a8"/></marker><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f7dd1"/></marker></defs>
+<rect width="824" height="440" fill="#ffffff"/>
+<text x="24" y="34" font-size="19" fill="#1f1f1f" text-anchor="start" font-weight="bold">One publish reaches all three relays</text>
+<text x="24" y="58" font-size="13" fill="#5f5f5f" text-anchor="start">Edges dial the hub and pull the match only when one of their viewers asks for it</text>
+<rect x="24" y="80" width="220" height="62" rx="8" fill="#ffffff" stroke="#c9c6bd" stroke-width="1.2"/><text x="134.0" y="107.0" font-size="14" fill="#1f1f1f" text-anchor="middle" font-weight="bold">Match feed</text><text x="134.0" y="127.0" font-size="12" fill="#5f5f5f" text-anchor="middle">Stadium</text>
+<path d="M244 111H326" fill="none" stroke="#c9c6bd" stroke-width="1.5" marker-end="url(#grey)"/>
+<text x="286" y="102" font-size="12" fill="#5f5f5f" text-anchor="middle">SRT</text>
+<rect x="328" y="80" width="300" height="62" rx="8" fill="#ffffff" stroke="#c9c6bd" stroke-width="1.2"/><text x="478.0" y="107.0" font-size="14" fill="#1f1f1f" text-anchor="middle" font-weight="bold">Norsk Studio</text><text x="478.0" y="127.0" font-size="12" fill="#5f5f5f" text-anchor="middle">Compute, us-central-1 · adds commentary</text>
+<rect x="16" y="176" width="792" height="122" rx="8" fill="#eeeeec" stroke="#eeeeec" stroke-width="1.2"/>
+<text x="792" y="198" font-size="12" fill="#5f5f5f" text-anchor="end" font-weight="bold">MoQ relay cluster on Datum Compute</text>
+<path d="M478 142V164H144V222" fill="none" stroke="#2f7dd1" stroke-width="2.2" marker-end="url(#blue)"/>
+<text x="311" y="158" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="bold">MoQ publish</text>
+<rect x="34" y="224" width="220" height="60" rx="8" fill="#ffffff" stroke="#c9c6bd" stroke-width="1.2"/><text x="144.0" y="250.0" font-size="14" fill="#1f1f1f" text-anchor="middle" font-weight="bold">us-east-1 edge</text><text x="144.0" y="270.0" font-size="12" fill="#5f5f5f" text-anchor="middle">receives Norsk</text>
+<rect x="302" y="224" width="220" height="60" rx="8" fill="#ffffff" stroke="#c9c6bd" stroke-width="1.2"/><text x="412.0" y="250.0" font-size="14" fill="#1f1f1f" text-anchor="middle" font-weight="bold">us-central-1</text><text x="412.0" y="270.0" font-size="12" fill="#5f5f5f" text-anchor="middle">hub</text>
+<rect x="570" y="224" width="220" height="60" rx="8" fill="#ffffff" stroke="#c9c6bd" stroke-width="1.2"/><text x="680.0" y="250.0" font-size="14" fill="#1f1f1f" text-anchor="middle" font-weight="bold">us-west-1 edge</text><text x="680.0" y="270.0" font-size="12" fill="#5f5f5f" text-anchor="middle">pulls from the hub</text>
+<path d="M254 254H300" fill="none" stroke="#c9c6bd" stroke-width="1.5" marker-end="url(#grey)"/>
+<path d="M522 254H568" fill="none" stroke="#c9c6bd" stroke-width="1.5" marker-end="url(#grey)"/>
+<path d="M144 284V354" fill="none" stroke="#c9c6bd" stroke-width="1.5" marker-end="url(#grey)"/>
+<rect x="34" y="356" width="220" height="62" rx="8" fill="#ffffff" stroke="#c9c6bd" stroke-width="1.2"/><text x="144.0" y="383.0" font-size="14" fill="#1f1f1f" text-anchor="middle" font-weight="bold">Fans nearest us-east-1</text><text x="144.0" y="403.0" font-size="12" fill="#5f5f5f" text-anchor="middle">won the race here</text>
+<path d="M412 284V354" fill="none" stroke="#c9c6bd" stroke-width="1.5" marker-end="url(#grey)"/>
+<rect x="292" y="356" width="240" height="62" rx="8" fill="#ffffff" stroke="#c9c6bd" stroke-width="1.2"/><text x="412.0" y="383.0" font-size="14" fill="#1f1f1f" text-anchor="middle" font-weight="bold">Fans nearest us-central-1</text><text x="412.0" y="403.0" font-size="12" fill="#5f5f5f" text-anchor="middle">plus WebSocket fallback, via Datum ALB</text>
+<path d="M680 284V354" fill="none" stroke="#c9c6bd" stroke-width="1.5" marker-end="url(#grey)"/>
+<rect x="570" y="356" width="220" height="62" rx="8" fill="#ffffff" stroke="#c9c6bd" stroke-width="1.2"/><text x="680.0" y="383.0" font-size="14" fill="#1f1f1f" text-anchor="middle" font-weight="bold">Fans nearest us-west-1</text><text x="680.0" y="403.0" font-size="12" fill="#5f5f5f" text-anchor="middle">won the race here</text>
+</svg>

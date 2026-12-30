@@ -17,8 +17,8 @@ when the evidence is in the reference.
 
 ## Facts to check
 
-- [ ] **D1 iOS audio rules** (reference §6.3). Check the fix against WebKit's documented autoplay and audio-session behavior and
-  link it.
+- [ ] **D1 iOS audio rules** (reference §6.3). WebKit activation events and Audio Session types are linked. Say which events
+  the fix uses, and confirm on a device that it plays with the silent switch on.
 - [ ] **D2 Match dashboard** (figure 2, reference 2.9). Does it exist? If not, remove it from the figure.
 - [ ] **D3 Apple and the race** (reference §7). Does the test player race on Apple devices while the public player skips it?
   Make this entry and the Beckham entry agree.
@@ -39,9 +39,9 @@ when the evidence is in the reference.
 
 ## Figures
 
-- [ ] **F1 Screenshot** (figure 1). The draft's copy is 210 px wide and unreadable at Short size. Get the original, crop the
-  address bar (it shows the test player's real hostname) and the status bar, and relabel the relay rows with regions.
-- [ ] **F2 Diagram** (figure 2). Fine as is, apart from D2. Keep an editable source next to the PNG.
+- [ ] **F1 Screenshot** (figure 1). Address bar cropped 30 Dec 2026. The copy is 210 px wide and unreadable at Short size, and
+  its relay rows name cities: get the original and relabel with regions. The uncropped image is still in the draft and git history.
+- [x] **F2 Diagram** (figure 2). Editable SVG source added 30 Dec 2026. The match dashboard is still D2.
 
 ## Safety
 
